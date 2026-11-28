@@ -1,10 +1,18 @@
-import { AcanthusLogo } from './components/AcanthusLogo';
+import { Navbar } from './components/Navbar/Navbar';
+import { Hero } from './components/Hero/Hero';
+import { StorySection } from './components/StorySection/StorySection';
+import { MenuSection } from './components/MenuSection/MenuSection';
 
 function App() {
   return (
-    <main className="container" style={{ paddingBlock: '3rem' }}>
-      <AcanthusLogo />
-    </main>
+    <>
+      <Navbar />
+      <main>
+        <Hero />
+        <StorySection />
+        <MenuSection />
+      </main>
+    </>
   );
 }
 

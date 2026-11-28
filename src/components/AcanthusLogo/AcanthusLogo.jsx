@@ -5,17 +5,18 @@ export function AcanthusLogo({ showText = true, className = '' }) {
       style={{
         display: 'inline-flex',
         alignItems: 'center',
-        gap: '0.75rem',
+        gap: '0.15rem',
       }}
     >
       {/* Folha de acanto reestilizada em vetor limpo */}
       <svg
-        width="58"
-        height="34"
+        width="84"
+        height="48"
         viewBox="0 0 220 120"
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
         aria-hidden="true"
+        style={{ flexShrink: 0 }}
       >
         {/* Silhueta principal inspirada na folha de acanto clássica */}
         <path
