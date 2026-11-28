@@ -1,46 +1,80 @@
-export function AcanthusLogo({ showText = true, className = '' }) {
+export function AcanthusLogo({
+  showText = true,
+  variant = 'dark',
+  layout = 'horizontal',
+  className = '',
+}) {
+  const titleColor = variant === 'light' ? '#faf8f3' : 'var(--text-ink)';
+  const cutoutColor = variant === 'light' ? '#1c1712' : 'var(--bg-marble)';
+  const isStacked = layout === 'stacked';
+
   return (
     <div
       className={`acanthus-logo ${className}`}
       style={{
         display: 'inline-flex',
+        flexDirection: isStacked ? 'column' : 'row',
         alignItems: 'center',
-        gap: '0.15rem',
+        justifyContent: 'center',
+        textAlign: isStacked ? 'center' : 'left',
+        gap: isStacked ? '0.1rem' : '0.003rem',
       }}
     >
-      {/* Folha de acanto reestilizada em vetor limpo */}
       <svg
-        width="84"
-        height="48"
-        viewBox="0 0 220 120"
+        width={isStacked ? '164' : '96'}
+        height={isStacked ? '98' : '56'}
+        viewBox="0 0 360 210"
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
         aria-hidden="true"
         style={{ flexShrink: 0 }}
       >
-        {/* Silhueta principal inspirada na folha de acanto clássica */}
         <path
-          d="M28 96C15 96 8 86 11 75C14 65 24 61 33 65C39 68 41 75 37 80C34 84 28 84 26 80C24 77 26 73 29 73C27 69 21 69 19 74C16 80 21 88 30 88C43 88 55 77 65 65C56 64 47 67 42 73C44 63 52 55 63 54C52 48 41 47 29 51C39 40 53 36 68 41C63 33 56 28 48 27C59 23 72 26 80 35C86 42 88 50 86 58C94 49 101 38 103 27C101 26 99 24 99 21C99 17 103 14 107 15C111 16 113 20 111 24C109 27 107 28 106 28C104 41 97 53 88 63C104 51 124 42 146 38C143 34 141 29 142 24C147 30 153 34 161 35C176 31 191 21 203 7C204 22 197 37 184 47C191 48 197 47 203 44C196 54 185 60 172 60C164 60 157 58 151 55C142 61 132 66 121 70C133 70 145 67 156 62C148 73 134 80 118 80C111 80 105 79 100 77C91 81 82 84 73 86C84 88 95 88 106 85C96 95 81 100 66 98C53 96 40 96 28 96Z"
+          d="M62 162C42 162 30 149 32 132C34 117 47 109 61 112C70 114 75 123 71 131C68 137 60 138 55 134C52 131 53 126 57 125C54 121 47 122 44 128C41 136 47 146 60 147C76 148 92 135 106 117C93 114 79 117 69 124C74 111 86 102 101 101C86 91 68 89 51 95C66 78 89 73 113 82C106 69 96 60 83 57C101 52 121 57 134 71C141 79 144 89 143 99C152 86 160 71 165 55C161 53 159 49 160 45C161 40 166 37 171 38C176 40 178 45 176 50C174 53 171 55 168 56C164 70 157 84 148 97C169 81 195 70 224 65C220 59 218 52 220 45C226 53 234 58 244 60C267 56 290 42 308 21C311 43 301 65 282 79C292 81 302 79 311 74C300 90 282 99 261 99C249 99 238 96 229 91C214 101 197 109 179 115C197 115 215 111 232 103C219 121 198 132 174 132C163 132 153 129 145 125C131 132 116 138 101 142C118 145 135 144 152 139C136 154 113 163 88 162C79 162 70 162 62 162Z"
           fill="var(--gold-primary)"
         />
-        {/* Nervura central estilizada para dar profundidade clássica */}
+
+        {/* Pequeno broto/esfera junto à voluta da base esquerda */}
         <path
-          d="M36 91C74 87 128 65 194 18"
-          stroke="var(--bg-marble)"
-          strokeWidth="3.5"
+          d="M74 143C80 144 85 142 88 138C90 135 89 131 86 130C83 129 80 131 80 134C80 136 81 137 83 137"
+          stroke="var(--gold-primary)"
+          strokeWidth="4.5"
           strokeLinecap="round"
+        />
+
+        {/* Recortes internos suaves para reproduzir as dobras e nervuras */}
+        <path
+          d="M66 153C105 149 165 124 286 44"
+          stroke={cutoutColor}
+          strokeWidth="3.2"
+          strokeLinecap="round"
+          opacity="0.32"
+        />
+        <path
+          d="M112 104C102 92 88 85 72 83M138 96C131 82 121 71 108 65M188 106C210 97 236 84 264 67"
+          stroke={cutoutColor}
+          strokeWidth="3"
+          strokeLinecap="round"
+          opacity="0.28"
         />
       </svg>
 
       {showText && (
-        <div style={{ display: 'flex', flexDirection: 'column', lineHeight: 1.05 }}>
+        <div
+          style={{
+            display: 'flex',
+            flexDirection: 'column',
+            alignItems: isStacked ? 'center' : 'flex-start',
+            lineHeight: 1.08,
+          }}
+        >
           <span
             style={{
               fontFamily: 'var(--font-display)',
               fontWeight: 700,
-              fontSize: '1.35rem',
-              letterSpacing: '0.14em',
-              color: 'var(--text-ink)',
+              fontSize: isStacked ? 'clamp(2.1rem, 4.8vw, 3.25rem)' : '1.35rem',
+              letterSpacing: '0.237em',
+              color: titleColor,
             }}
           >
             ACANTHUS
@@ -48,12 +82,12 @@ export function AcanthusLogo({ showText = true, className = '' }) {
           <span
             style={{
               fontFamily: 'var(--font-body)',
-              fontSize: '0.68rem',
+              fontSize: isStacked ? '0.84rem' : '0.68rem',
               fontWeight: 600,
-              letterSpacing: '0.26em',
+              letterSpacing: '0.2em',
               textTransform: 'uppercase',
               color: 'var(--gold-primary)',
-              marginTop: '2px',
+              marginTop: isStacked ? '8px' : '2px',
             }}
           >
             Ristorante Classico
