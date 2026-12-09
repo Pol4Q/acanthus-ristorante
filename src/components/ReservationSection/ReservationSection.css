@@ -174,3 +174,23 @@
     grid-template-columns: 1fr;
   }
 }
+
+.reservation__input--error {
+  border-color: #b44332 !important;
+}
+
+.reservation__error {
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: #b44332;
+  background-color: rgba(180, 67, 50, 0.08);
+  border-left: 3px solid #b44332;
+  padding: 0.55rem 0.8rem;
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  margin-top: -0.35rem;
+}
+
+.reservation__submit:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}

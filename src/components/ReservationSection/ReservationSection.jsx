@@ -20,12 +20,32 @@ const GUEST_OPTIONS = [
   'Mesa para grupo (8+)',
 ];
 
+function isMonday(dateString) {
+  if (!dateString) return false;
+  // T12:00:00 evita deslocamento de fuso horário na conversão UTC -> local
+  const selectedDate = new Date(`${dateString}T12:00:00`);
+  return selectedDate.getDay() === 1;
+}
+
 export function ReservationSection() {
   const [formData, setFormData] = useState(INITIAL_FORM);
+  const [dateError, setDateError] = useState('');
   const [submittedBooking, setSubmittedBooking] = useState(null);
+
+  // Data mínima permitida (hoje no formato YYYY-MM-DD)
+  const todayISO = new Date().toISOString().split('T')[0];
 
   function handleChange(event) {
     const { name, value } = event.target;
+
+    if (name === 'date') {
+      if (isMonday(value)) {
+        setDateError('Às segundas-feiras a casa está fechada para preparo. Escolha entre terça e domingo.');
+      } else {
+        setDateError('');
+      }
+    }
+
     setFormData((prev) => ({
       ...prev,
       [name]: value,
@@ -34,11 +54,18 @@ export function ReservationSection() {
 
   function handleSubmit(event) {
     event.preventDefault();
+
+    if (isMonday(formData.date)) {
+      setDateError('Às segundas-feiras a casa está fechada para preparo. Escolha entre terça e domingo.');
+      return;
+    }
+
     setSubmittedBooking(formData);
   }
 
   function handleNewBooking() {
     setSubmittedBooking(null);
+    setDateError('');
     setFormData(INITIAL_FORM);
   }
 
@@ -60,7 +87,7 @@ export function ReservationSection() {
             </div>
             <div className="reservation__detail-item">
               <strong>Atendimento Direto</strong>
-              <span>reservas@acanthusrattorante.com.br</span>
+              <span>reservas@acanthusristorantante.com.br</span>
             </div>
             <div className="reservation__detail-item">
               <strong>Ocasiões Especiais</strong>
@@ -151,7 +178,10 @@ export function ReservationSection() {
                     id="res-date"
                     name="date"
                     type="date"
+                    min={todayISO}
                     required
+                    aria-invalid={Boolean(dateError)}
+                    className={dateError ? 'reservation__input--error' : ''}
                     value={formData.date}
                     onChange={handleChange}
                   />
@@ -174,6 +204,12 @@ export function ReservationSection() {
                 </div>
               </div>
 
+              {dateError && (
+                <p className="reservation__error" role="alert">
+                  {dateError}
+                </p>
+              )}
+
               <div className="reservation__field">
                 <label htmlFor="res-notes">Observações (opcional)</label>
                 <textarea
@@ -186,7 +222,11 @@ export function ReservationSection() {
                 />
               </div>
 
-              <button type="submit" className="reservation__submit">
+              <button
+                type="submit"
+                className="reservation__submit"
+                disabled={Boolean(dateError)}
+              >
                 Solicitar Reserva
               </button>
             </form>
